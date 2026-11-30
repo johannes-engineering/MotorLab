@@ -19,6 +19,5 @@ add_executable(MotorLab
 
 target_link_libraries(MotorLab
     PRIVATE
-        ModelLib
-        Controller
+        Simulation
 )

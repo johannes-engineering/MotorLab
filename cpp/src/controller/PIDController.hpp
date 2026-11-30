@@ -27,6 +27,7 @@ namespace motorlab
          * @param min_output Lower control output limit.
          * @param max_output Upper control output limit.
          * @pre min_output <= max_output.
+         * @throws std::invalid_argument If min_output is greater than max_output.
          */
         explicit PIDController(double k_p, double k_i, double k_d, double min_output, double max_output);
 
@@ -36,7 +37,8 @@ namespace motorlab
          * @param dt_s Positive time elapsed since the previous step, in seconds.
          * @param error Current setpoint minus measured value.
          * @return Control output clamped to [min_output, max_output].
-         * @pre dt_s > 0.
+         * @pre dt_s is finite and positive.
+         * @throws std::invalid_argument If dt_s is non-finite, zero, or negative.
          */
         double step(double dt_s, double error);
 

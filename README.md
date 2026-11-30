@@ -34,21 +34,28 @@ See the project roadmap and commit history for development progress.
 
 ## Getting Started
 
-MotorLab requires CMake 3.23 or newer, a C++20 toolchain, and GoogleTest.
-The test runner, CTest, is included with CMake. CMake looks for GoogleTest
-during configuration. If you use vcpkg, install the `gtest` package for your
-target triplet and configure CMake with the vcpkg toolchain file.
+To build MotorLab, install CMake 3.23 or newer, a C++20 toolchain, and vcpkg.
+The C++ project declares its dependencies (`nlohmann-json` and `gtest`)
+in [cpp/vcpkg.json](cpp/vcpkg.json).
+With the vcpkg toolchain enabled, CMake uses the manifest in its source
+directory (`cpp/`) and vcpkg installs both packages during configuration.
 
-From the repository root, configure the project and build the default target:
+Set the `CMAKE_TOOLCHAIN_FILE` environment variable to the absolute path of
+`scripts/buildsystems/vcpkg.cmake` in your vcpkg installation. From the
+repository root, run these commands with a fresh `build/` directory.
 
 ```sh
-cmake -S cpp -B build
-cmake --build build
+cmake -S cpp -B build -DCMAKE_BUILD_TYPE=Debug
+cmake --build build --config Debug
+ctest --test-dir build -C Debug --output-on-failure
 ```
 
-Run `MotorLab` (`MotorLab.exe` on Windows) from `build/` or its configuration subdirectory, such as `build/Debug/`.
+Run the `MotorLab` executable (`MotorLab.exe` on Windows) from `build/` or
+`build/Debug/`, depending on your CMake generator.
 
-The example simulates two seconds of PID-controlled DC motor operation and prints the angular acceleration, velocity, and position at each millisecond. Press Enter after the final sample to exit.
+The example simulates ten seconds of PID-controlled DC motor operation and prints 
+the angular acceleration, velocity, and position at each millisecond. Press Enter 
+after the final sample to exit.
 
 ## Roadmap
 - [x] Create a first version of the software architecture documentation
@@ -56,10 +63,10 @@ The example simulates two seconds of PID-controlled DC motor operation and print
 - [x] Implement a first control algorithm (PID) in C++
 - [x] Create first tests for the existing components
 - [x] Implement a GitHub Actions workflow for building and testing
-- [ ] Introduce a simulation layer between the application entry point and the motor model/controllers
+- [x] Introduce a simulation layer between the application entry point and the motor model/controllers
 - [ ] Export simulation results as CSV
 - [ ] Define and implement the C++ CLI (JSON parameter)
-- [ ] Add a Python interface for configuration and visualization
+- [ ] Add a simple Python interface for configuration and visualization
 - [ ] Add SQLite-based motor parameter management
 - [ ] Extend the simulation to additional motor types
 - [ ] Extend and improve the control algorithms
