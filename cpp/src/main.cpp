@@ -40,7 +40,8 @@ namespace {
 				"setpoint": 50.0
 			},
 			"time_step_s": 0.001,
-			"duration_s": 10
+			"duration_s": 10,
+			"results_folder": "C:/simulation_results"
 		}
 	)");
 		motorlab::Simulation sim{ sim_config };

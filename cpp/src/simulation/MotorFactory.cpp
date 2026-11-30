@@ -6,6 +6,7 @@
 #include <nlohmann/json.hpp>
 #include <stdexcept>
 #include <memory>
+#include <format>
 
 namespace motorlab
 {

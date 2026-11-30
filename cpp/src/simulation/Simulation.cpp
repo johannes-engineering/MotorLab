@@ -8,8 +8,12 @@
 #include <memory>
 #include <iostream>
 #include <format>
+#include <fstream>
+#include <filesystem>
+#include <chrono>
 
 using nlohmann::json;
+namespace fs = std::filesystem;
 
 namespace motorlab
 {
@@ -59,6 +63,7 @@ namespace motorlab
         , setpoint{ sim_config.at("control").at("setpoint").get<double>() }
         , time_step_s{ sim_config.at("time_step_s").get<double>() }
         , duration_s{ sim_config.at("duration_s").get<double>() }
+        , results_folder{ sim_config.at("results_folder").get<std::string>() }
     {
         output.reserve(static_cast<std::size_t>(duration_s / time_step_s));
     }
@@ -79,6 +84,38 @@ namespace motorlab
                 .velocity_rad_s{ motor->getVelocity_rad_s() },
                 .position_rad{ motor->getPosition_rad() }
             });
+        }
+
+        save_results();
+    }
+
+    void Simulation::save_results()
+    {
+        fs::create_directories(results_folder);
+
+        const auto now = std::chrono::floor<std::chrono::seconds>(
+            std::chrono::system_clock::now());
+        const auto local_time = std::chrono::current_zone()->to_local(now);
+
+        const auto filename = std::format("{:%F_%H_%M_%S}.csv", local_time);
+        const auto csv_path = fs::path{results_folder} / filename;
+        std::ofstream csv_file{ csv_path };
+        if (!csv_file)
+        {
+            throw std::ios_base::failure{ std::format(".csv file '{}' could not be created", csv_path.string()) };
+        }
+        results_file_path = csv_path.string();
+
+        csv_file << "Time (s),Acceleration (rad_s2),Velocity (rad_s),Position (rad)\n";
+        for (int i = 0; i < output.size(); ++i)
+        {
+            csv_file << std::format(
+                "{:.4f},{:.4f},{:.4f},{:.4f}\n",
+                output[i].time_s,
+                output[i].acceleration_rad_s2,
+                output[i].velocity_rad_s,
+                output[i].position_rad
+            );
         }
     }
 }
