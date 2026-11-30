@@ -10,4 +10,4 @@ target_sources(Controller
             PIDController.hpp
 )
 
-target_link_libraries(Controller PRIVATE Simulation)
+target_link_libraries(Controller PRIVATE TimeStep)

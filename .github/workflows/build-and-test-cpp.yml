@@ -11,9 +11,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install GoogleTest
-        run: vcpkg install gtest:x64-windows
-
       - name: Configure CMake
         run: >
           cmake -S cpp -B build -A x64
