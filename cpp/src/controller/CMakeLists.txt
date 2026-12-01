@@ -1,4 +1,4 @@
-add_library(Controller)
+add_library(Controller STATIC)
 
 target_sources(Controller
     PRIVATE

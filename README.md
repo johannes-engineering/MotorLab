@@ -65,7 +65,7 @@ after the final sample to exit.
 - [x] Implement a GitHub Actions workflow for building and testing
 - [x] Introduce a simulation layer between the application entry point and the motor model/controllers
 - [x] Export simulation results as CSV
-- [ ] Define and implement the C++ CLI (JSON parameter)
+- [x] Define and implement the C++ CLI (JSON parameter)
 - [ ] Add a simple Python interface for configuration and visualization
 - [ ] Add SQLite-based motor parameter management
 - [ ] Extend the simulation to additional motor types

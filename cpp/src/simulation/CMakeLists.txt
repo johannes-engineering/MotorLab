@@ -1,6 +1,6 @@
 find_package(nlohmann_json CONFIG REQUIRED)
 
-add_library(Simulation)
+add_library(Simulation STATIC)
 add_library(TimeStep INTERFACE)
 
 target_sources(TimeStep INTERFACE FILE_SET HEADERS FILES time_step.hpp)
