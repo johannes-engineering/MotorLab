@@ -1,4 +1,4 @@
-add_library(Maths)
+add_library(Maths STATIC)
 
 target_sources(Maths
     PRIVATE

@@ -1,4 +1,4 @@
-add_library(ModelLib)
+add_library(ModelLib STATIC)
 
 target_sources(ModelLib
     PRIVATE

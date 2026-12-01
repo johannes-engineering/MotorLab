@@ -10,6 +10,11 @@ add_subdirectory(src/maths)
 add_subdirectory(src/simulation)
 add_subdirectory(src/model)
 add_subdirectory(src/controller)
+
+add_library(MotorLabProgram STATIC src/program.cpp)
+target_sources(MotorLabProgram PUBLIC FILE_SET HEADERS BASE_DIRS src FILES src/program.hpp)
+target_link_libraries(MotorLabProgram PUBLIC Simulation)
+
 enable_testing()
 add_subdirectory(tests)
 
@@ -19,5 +24,5 @@ add_executable(MotorLab
 
 target_link_libraries(MotorLab
     PRIVATE
-        Simulation
+        MotorLabProgram
 )
